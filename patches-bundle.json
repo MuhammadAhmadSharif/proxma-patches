@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-07T12:08:07",
-  "description": "## [1.1.2](https://github.com/MuhammadAhmadSharif/proxma-patches/compare/1.1.1...1.1.2) (2026-11-07)\n\n### Bug Fixes\n\n* **mytelenor:** show answer key only in notification and leave option buttons unmodified ([97a2b99](https://github.com/MuhammadAhmadSharif/proxma-patches/commit/97a2b995e48d7572dd5a383fd79144a7790fc5ed))",
-  "download_url": "https://github.com/MuhammadAhmadSharif/proxma-patches/releases/download/1.1.2/patches-1.1.2.mpp",
+  "created_at": "2026-12-19T10:27:59",
+  "description": "## [1.2.0](https://github.com/MuhammadAhmadSharif/proxma-patches/compare/1.1.2...1.2.0) (2026-12-19)\n\n### New Features\n\n* **mytelenor:** support My Telenor 4.2.64 and widen quiz model matching ([187a27b](https://github.com/MuhammadAhmadSharif/proxma-patches/commit/187a27bb848abc53c217c4955a956b079f3efd08))",
+  "download_url": "https://github.com/MuhammadAhmadSharif/proxma-patches/releases/download/1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.2"
+  "version": "1.2.0"
 }

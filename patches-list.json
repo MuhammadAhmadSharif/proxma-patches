@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "patches": [
     {
       "name": "Auto check-in & claim daily reward",
@@ -51,6 +51,13 @@
           "appIconColor": "#00A8E0",
           "signatures": [],
           "targets": [
+            {
+              "version": "4.2.64",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
             {
               "version": "4.2.63",
               "versionCodes": null,
@@ -111,6 +118,13 @@
           "signatures": [],
           "targets": [
             {
+              "version": "4.2.64",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
               "version": "4.2.63",
               "versionCodes": null,
               "isExperimental": false,
@@ -136,6 +150,13 @@
           "appIconColor": "#00A8E0",
           "signatures": [],
           "targets": [
+            {
+              "version": "4.2.64",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
             {
               "version": "4.2.63",
               "versionCodes": null,
@@ -280,6 +301,13 @@
           "appIconColor": "#00A8E0",
           "signatures": [],
           "targets": [
+            {
+              "version": "4.2.64",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
             {
               "version": "4.2.63",
               "versionCodes": null,
@@ -671,6 +699,13 @@
           "signatures": [],
           "targets": [
             {
+              "version": "4.2.64",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
+            {
               "version": "4.2.63",
               "versionCodes": null,
               "isExperimental": false,
@@ -861,7 +896,7 @@
     },
     {
       "name": "Show quiz answers",
-      "description": "Marks the correct option with a tick (✓) in Answer & Win / Test Your Skills and shows all correct answers in a notification as soon as the quiz opens. Works for logged-in users and in guest mode. Nothing is answered or submitted for you.",
+      "description": "Shows the Answer & Win / Test Your Skills compact answer key (e.g. 21323) and numbered correct answers in a notification as soon as the quiz opens, without modifying the option buttons. Works for logged-in users and in guest mode. Nothing is answered or submitted for you.",
       "default": true,
       "dependencies": [
         "ResourcePatch"
@@ -875,6 +910,13 @@
           "appIconColor": "#00A8E0",
           "signatures": [],
           "targets": [
+            {
+              "version": "4.2.64",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            },
             {
               "version": "4.2.63",
               "versionCodes": null,

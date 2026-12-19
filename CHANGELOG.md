@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/MuhammadAhmadSharif/proxma-patches/compare/1.1.2...1.2.0) (2026-12-19)
+
+### New Features
+
+* **mytelenor:** support My Telenor 4.2.64 and widen quiz model matching ([187a27b](https://github.com/MuhammadAhmadSharif/proxma-patches/commit/187a27bb848abc53c217c4955a956b079f3efd08))
+
 ## [1.1.2](https://github.com/MuhammadAhmadSharif/proxma-patches/compare/1.1.1...1.1.2) (2026-11-07)
 
 ### Bug Fixes
