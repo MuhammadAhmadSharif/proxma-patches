@@ -253,9 +253,9 @@ public final class QuizHelper {
             if (cached != null) return cached == NONE ? null : (Field) cached;
             Field result = null;
             for (Field f : allFields(cls)) {
-                String key = jsonKey(f);
+                List<String> keys = jsonKeys(f);
                 for (String k : CORRECT_KEYS) {
-                    if (k.equalsIgnoreCase(key) || k.equalsIgnoreCase(f.getName())) { result = f; break; }
+                    if (hasKeyIgnoreCase(keys, k)) { result = f; break; }
                 }
                 if (result != null) break;
             }
@@ -276,7 +276,7 @@ public final class QuizHelper {
         Field result = null;
         for (String k : TEXT_KEYS) {
             for (Field f : strings) {
-                if (k.equalsIgnoreCase(jsonKey(f)) || k.equalsIgnoreCase(f.getName())) { result = f; break; }
+                if (hasKeyIgnoreCase(jsonKeys(f), k)) { result = f; break; }
             }
             if (result != null) break;
         }
@@ -286,9 +286,16 @@ public final class QuizHelper {
         }
         // Fallback (not cached, value dependent): the first String that looks like visible text.
         for (Field f : strings) {
-            String key = jsonKey(f).toLowerCase();
-            if (key.contains("id") || key.contains("url") || key.contains("image") || key.contains("img")
-                || key.contains("icon") || key.contains("color") || key.contains("type")) continue;
+            boolean skip = false;
+            for (String raw : jsonKeys(f)) {
+                String key = raw.toLowerCase();
+                if (key.contains("id") || key.contains("url") || key.contains("image") || key.contains("img")
+                    || key.contains("icon") || key.contains("color") || key.contains("type")) {
+                    skip = true;
+                    break;
+                }
+            }
+            if (skip) continue;
             try {
                 String v = (String) f.get(choice);
                 if (v == null || v.trim().isEmpty() || v.startsWith("http") || v.matches("\\d+")) continue;
@@ -296,6 +303,13 @@ public final class QuizHelper {
             } catch (Throwable ignored) {}
         }
         return null;
+    }
+
+    private static boolean hasKeyIgnoreCase(List<String> keys, String target) {
+        for (String key : keys) {
+            if (target.equalsIgnoreCase(key)) return true;
+        }
+        return false;
     }
 
     private static List<Field> allFields(Class<?> cls) {
@@ -312,18 +326,32 @@ public final class QuizHelper {
         return out;
     }
 
-    /** The JSON key Gson uses for this field (@SerializedName value, else the field name). */
-    private static String jsonKey(Field f) {
+    /**
+     * All candidate JSON keys for this field: any non-empty String attribute on any non-framework
+     * annotation (covers @SerializedName, R8-renamed @SerializedName, Moshi @Json, @SerialName, etc.),
+     * plus the field's own name.
+     */
+    private static List<String> jsonKeys(Field f) {
+        List<String> keys = new ArrayList<>();
         try {
             for (Annotation a : f.getDeclaredAnnotations()) {
-                if (a.annotationType().getName().endsWith("SerializedName")) {
-                    Method value = a.annotationType().getMethod("value");
-                    Object v = value.invoke(a);
-                    if (v instanceof String && !((String) v).isEmpty()) return (String) v;
+                String annName = a.annotationType().getName();
+                if (annName.startsWith("java.") || annName.startsWith("javax.")
+                    || annName.startsWith("android.") || annName.startsWith("androidx.")
+                    || annName.startsWith("kotlin.") || annName.startsWith("dalvik.")) {
+                    continue;
+                }
+                for (Method m : a.annotationType().getDeclaredMethods()) {
+                    if (m.getParameterTypes().length != 0 || m.getReturnType() != String.class) continue;
+                    try {
+                        Object v = m.invoke(a);
+                        if (v instanceof String && !((String) v).isEmpty()) keys.add((String) v);
+                    } catch (Throwable ignored) {}
                 }
             }
         } catch (Throwable ignored) {}
-        return f.getName();
+        keys.add(f.getName());
+        return keys;
     }
 
     private static boolean truthy(Object v) {

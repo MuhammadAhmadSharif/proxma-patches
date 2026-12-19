@@ -278,13 +278,22 @@ public final class StreakClaim {
         return null;
     }
 
+    private static String appVersion(Context context) {
+        try {
+            String v = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+            if (v != null && !v.isEmpty()) return v;
+        } catch (Throwable ignored) {}
+        return "4.2.64";
+    }
+
     static void addHeaders(HttpURLConnection conn, Context context, String body, String msisdn) {
         // 1. Static headers — mirrors m79993f()
+        String version = appVersion(context);
         conn.setRequestProperty("Content-Type", "application/json");
         conn.setRequestProperty("Accept", "application/json");
         conn.setRequestProperty("X-request-os", "Android");
-        conn.setRequestProperty("X-app-version", "4.2.63");
-        conn.setRequestProperty("X-app-build-version", "4.2.63");
+        conn.setRequestProperty("X-app-version", version);
+        conn.setRequestProperty("X-app-build-version", version);
         conn.setRequestProperty("X-os-version", Build.VERSION.RELEASE);
         conn.setRequestProperty("X-request-channel", "DCE-APP-ANDROID");
         conn.setRequestProperty("X-app-language", "EN");
